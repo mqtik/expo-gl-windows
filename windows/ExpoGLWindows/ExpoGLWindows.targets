@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <AnglePackageUrl>https://api.nuget.org/v3-flatcontainer/avalonia.angle.windows.natives/$(AngleVersion)/avalonia.angle.windows.natives.$(AngleVersion).nupkg</AnglePackageUrl>
+    <AnglePackageSha512>8F74325403C40E4238FE3A77AC4A5BBE2E50E02C014492D5D233BF42546E0D4F2DEF8D7985EAD670DC5C8E1ED567AC53A53C78819BF3FAE9E705EE21F3A3DDC8</AnglePackageSha512>
+    <AnglePackageDir>$(MSBuildThisFileDirectory)angle\$(AngleVersion)\</AnglePackageDir>
+    <AnglePackageFile>$(AnglePackageDir)avalonia.angle.windows.natives.nupkg</AnglePackageFile>
+    <AngleRuntime Condition="'$(Platform)' == 'x64'">win-x64</AngleRuntime>
+    <AngleRuntime Condition="'$(Platform)' == 'ARM64'">win-arm64</AngleRuntime>
+    <AngleMachine Condition="'$(Platform)' == 'x64'">x64</AngleMachine>
+    <AngleMachine Condition="'$(Platform)' == 'ARM64'">arm64</AngleMachine>
+    <AngleDll>$(AnglePackageDir)runtimes\$(AngleRuntime)\native\av_libglesv2.dll</AngleDll>
+    <AngleImportLib>$(IntDir)av_libglesv2.lib</AngleImportLib>
+    <AngleDef>$(ThirdPartyDir)angle\av_libglesv2.def</AngleDef>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="$(AngleDll)">
+      <Link>av_libglesv2.dll</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
+  <Target Name="ExpoGLCheckPlatform" BeforeTargets="PrepareForBuild">
+    <Error Condition="'$(AngleRuntime)' == ''" Text="expo-gl-windows supports the x64 and ARM64 platforms, not '$(Platform)'." />
+    <Error Condition="!Exists('$(ExpoGlCommonDir)EXGLNativeApi.h')" Text="expo-gl was not found at '$(ExpoGlDir)'. Install expo-gl in the app, or set the ExpoGlDir property." />
+  </Target>
+
+  <Target Name="ExpoGLFetchAngle" BeforeTargets="PrepareForBuild" Condition="!Exists('$(AngleDll)')">
+    <DownloadFile SourceUrl="$(AnglePackageUrl)" DestinationFolder="$(AnglePackageDir)" DestinationFileName="avalonia.angle.windows.natives.nupkg" Retries="3" />
+    <GetFileHash Files="$(AnglePackageFile)" Algorithm="SHA512">
+      <Output TaskParameter="Hash" PropertyName="AngleDownloadedSha512" />
+    </GetFileHash>
+    <Delete Condition="'$(AngleDownloadedSha512)' != '$(AnglePackageSha512)'" Files="$(AnglePackageFile)" />
+    <Error Condition="'$(AngleDownloadedSha512)' != '$(AnglePackageSha512)'" Text="The ANGLE package from $(AnglePackageUrl) does not match its pinned SHA-512." />
+    <Unzip SourceFiles="$(AnglePackageFile)" DestinationFolder="$(AnglePackageDir)" Include="runtimes/**/av_libglesv2.dll;LICENSE" />
+    <Delete Files="$(AnglePackageFile)" />
+  </Target>
+
+  <Target Name="ExpoGLAngleImportLib" BeforeTargets="Link" Inputs="$(AngleDef)" Outputs="$(AngleImportLib)">
+    <Exec Command="&quot;$(VCToolsInstallDir)bin\Hostx64\x64\lib.exe&quot; /nologo /def:&quot;$(AngleDef)&quot; /machine:$(AngleMachine) /out:&quot;$(AngleImportLib)&quot;" />
+  </Target>
+</Project>

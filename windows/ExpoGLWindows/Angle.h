@@ -1,0 +1,30 @@
+#pragma once
+
+#include <EGL/egl.h>
+#include <EGL/eglext.h>
+#include <EGL/eglext_angle.h>
+
+namespace winrt::ExpoGLWindows {
+
+struct Egl {
+  PFNEGLGETPLATFORMDISPLAYEXTPROC GetPlatformDisplayEXT;
+  PFNEGLCREATEDEVICEANGLEPROC CreateDeviceANGLE;
+  PFNEGLRELEASEDEVICEANGLEPROC ReleaseDeviceANGLE;
+  PFNEGLINITIALIZEPROC Initialize;
+  PFNEGLTERMINATEPROC Terminate;
+  PFNEGLGETERRORPROC GetError;
+  PFNEGLQUERYSTRINGPROC QueryString;
+  PFNEGLCHOOSECONFIGPROC ChooseConfig;
+  PFNEGLBINDAPIPROC BindAPI;
+  PFNEGLCREATECONTEXTPROC CreateContext;
+  PFNEGLDESTROYCONTEXTPROC DestroyContext;
+  PFNEGLCREATEPBUFFERSURFACEPROC CreatePbufferSurface;
+  PFNEGLCREATEPBUFFERFROMCLIENTBUFFERPROC CreatePbufferFromClientBuffer;
+  PFNEGLDESTROYSURFACEPROC DestroySurface;
+  PFNEGLMAKECURRENTPROC MakeCurrent;
+  PFNEGLRELEASETHREADPROC ReleaseThread;
+};
+
+const Egl &LoadEgl();
+
+} // namespace winrt::ExpoGLWindows

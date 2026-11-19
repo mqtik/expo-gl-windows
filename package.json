@@ -1,0 +1,60 @@
+{
+  "name": "expo-gl-windows",
+  "version": "0.1.0",
+  "description": "expo-gl on React Native Windows: GLView and a WebGL context through ANGLE on Direct3D 11.",
+  "license": "MIT",
+  "files": [
+    "js",
+    "src",
+    "metro.js",
+    "windows",
+    "!windows/**/x64",
+    "!windows/**/ARM64",
+    "!windows/**/Debug",
+    "!windows/**/Release",
+    "!windows/**/obj",
+    "!windows/ExpoGLWindows/angle",
+    "third_party",
+    "THIRD_PARTY_NOTICES.md"
+  ],
+  "keywords": [
+    "react-native",
+    "react-native-windows",
+    "expo-gl",
+    "webgl",
+    "angle",
+    "three"
+  ],
+  "codegenConfig": {
+    "name": "ExpoGLWindowsSpec",
+    "type": "all",
+    "jsSrcsDir": "src",
+    "windows": {
+      "generators": [
+        "componentsWindows"
+      ],
+      "namespace": "winrt::ExpoGLWindows::Codegen",
+      "outputDirectory": "windows/ExpoGLWindows/codegen"
+    }
+  },
+  "peerDependencies": {
+    "expo-gl": "~56.0.6",
+    "react": "*",
+    "react-native": "^0.85.0",
+    "react-native-windows": "^0.85.0"
+  },
+  "devDependencies": {
+    "@react-native-community/cli": "20.0.0",
+    "expo-gl": "56.0.6",
+    "react": "19.2.3",
+    "react-native": "0.85.3",
+    "react-native-windows": "0.85.2"
+  },
+  "react-native-windows": {
+    "init-windows": {
+      "name": "ExpoGLWindows",
+      "namespace": "ExpoGLWindows",
+      "template": "cpp-lib"
+    }
+  }
+}

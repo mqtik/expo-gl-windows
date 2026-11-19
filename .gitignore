@@ -1,0 +1,11 @@
+node_modules/
+*.log
+b.txt
+windows/**/x64/
+windows/**/ARM64/
+windows/**/Debug/
+windows/**/Release/
+windows/.vs/
+windows/ExpoGLWindows/angle/
+windows/packages/
+windows/**/obj/
