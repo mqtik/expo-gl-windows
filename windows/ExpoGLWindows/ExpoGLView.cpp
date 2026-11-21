@@ -70,6 +70,10 @@ void ExpoGLView::CreateSurface(const ReactNative::ComponentView &view, uint32_t 
   context->SetDrawingSurface(surface.as<ExpoGLInterop::ICompositionDrawingSurfaceInterop>());
   auto brush = m_compositor.CreateSurfaceBrush(surface);
   brush.Stretch(Composition::CompositionStretch::Fill);
+  brush.Scale({1.0f, -1.0f});
+  auto brushCenter = m_compositor.CreateExpressionAnimation(L"visual.Size * 0.5");
+  brushCenter.SetReferenceParameter(L"visual", m_visual);
+  brush.StartAnimation(L"CenterPoint", brushCenter);
   m_visual.Brush(brush);
   m_graphicsDevice = graphicsDevice;
 

@@ -1,6 +1,6 @@
 {
   "name": "expo-gl-windows",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "expo-gl on React Native Windows: GLView and a WebGL context through ANGLE on Direct3D 11.",
   "license": "MIT",
   "files": [
